@@ -1,0 +1,447 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Small Piece of Happiness</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #101729,
+                #292747,
+                #413653
+            );
+
+            font-family: 'Segoe UI', sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Floating Stars */
+
+        .star {
+            position: fixed;
+            color: white;
+            opacity: 0.5;
+            animation: twinkle 3s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Main Card */
+
+        .card {
+            max-width: 450px;
+            width: 100%;
+
+            padding: 35px 25px;
+
+            border-radius: 25px;
+            text-align: center;
+
+            background: rgba(255,255,255,0.08);
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .small {
+            color: #c7b8e8;
+            letter-spacing: 3px;
+            font-size: 11px;
+        }
+
+        /* Planet Animation */
+
+        .emoji {
+            font-size: 75px;
+            margin: 25px;
+
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(8deg);
+            }
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 20px;
+            color: #e7dafa;
+        }
+
+        .intro {
+            color: #d0cce0;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        /* Name Input */
+
+        input {
+            margin-top: 22px;
+            padding: 14px;
+
+            width: 90%;
+
+            border-radius: 25px;
+            border: 1px solid #c7a9ee;
+
+            outline: none;
+
+            background: rgba(255,255,255,0.12);
+
+            color: white;
+
+            text-align: center;
+            font-size: 15px;
+        }
+
+        input::placeholder {
+            color: #d0cce0;
+        }
+
+        /* Buttons */
+
+        button {
+            margin-top: 25px;
+
+            padding: 13px 25px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: #bba4df;
+            color: #222039;
+
+            cursor: pointer;
+
+            font-weight: 600;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.06);
+            background: white;
+        }
+
+        /* Welcome and Gift Sections */
+
+        #gift {
+            display: none;
+            animation: appear 1s ease;
+        }
+
+        #message {
+            display: none;
+            margin-top: 30px;
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Shayari */
+
+        .quote {
+            padding: 22px 12px;
+
+            border-left: 3px solid #c7a9ee;
+            border-right: 3px solid #c7a9ee;
+
+            margin: 20px 0;
+
+            color: #e7dafa;
+
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        /* Note */
+
+        .note {
+            background: rgba(255,255,255,0.09);
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            color: #d5d0e2;
+
+            font-size: 14px;
+            line-height: 1.8;
+
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #aaa5bd;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background Stars -->
+
+    <div class="star" style="top:10%; left:15%;">✦</div>
+    <div class="star" style="top:20%; right:15%;">✧</div>
+    <div class="star" style="bottom:15%; left:12%;">✦</div>
+    <div class="star" style="bottom:20%; right:15%;">✧</div>
+    <div class="star" style="top:50%; left:5%;">✦</div>
+
+    <div class="card">
+
+        <!-- FIRST SCREEN -->
+
+        <div id="welcome">
+
+            <div class="small">
+                A LITTLE SURPRISE FOR YOU
+            </div>
+
+            <div class="emoji">🪐</div>
+
+            <h1>A Little Surprise Awaits!</h1>
+
+            <p class="intro">
+                Before we begin,<br>
+                what's your name? 💜
+            </p>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your name..."
+                maxlength="30"
+                onkeydown="if(event.key === 'Enter') startSurprise()"
+            >
+
+            <br>
+
+            <button onclick="startSurprise()">
+                Let's Go ✨
+            </button>
+
+        </div>
+
+
+        <!-- SECOND SCREEN -->
+
+        <div id="gift">
+
+            <div class="small">
+                A LITTLE SURPRISE FOR YOU
+            </div>
+
+            <div class="emoji">🪐</div>
+
+            <h1 id="greeting">
+                Hello, Special Person! ✨
+            </h1>
+
+            <p class="intro">
+
+                How was your day? 🌙
+
+                <br><br>
+
+                I hope it was beautiful.
+
+                <br>
+
+                And if it wasn't, here's something
+                special to make you smile.
+
+                <br><br>
+
+                A little something, just for you. 💜
+
+            </p>
+
+            <button onclick="openMessage()">
+                Check It Out ♡
+            </button>
+
+
+            <!-- SURPRISE MESSAGE -->
+
+            <div id="message">
+
+                <h3>Some words for you... 💭</h3>
+
+                <div class="quote" id="shayari">
+
+                    कुछ लोग कहानी नहीं,<br>
+                    एक खूबसूरत एहसास होते हैं।<br>
+                    जिनकी मौजूदगी ही चेहरे पर मुस्कान ले आती है। ✨
+
+                </div>
+
+                <button onclick="newShayari()">
+                    Another Little Surprise ✨
+                </button>
+
+                <div class="note">
+
+                    Just a reminder... 💌
+
+                    <br>
+
+                    Life is better with people who make
+                    ordinary moments feel special.
+
+                    <br>
+
+                    Keep being yourself! 🌙
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            Made with good vibes & a little thought ♡
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Personalised Welcome
+
+        function startSurprise() {
+
+            let name = document
+                .getElementById("username")
+                .value.trim();
+
+            if (name === "") {
+
+                alert("Please enter your name first! 💜");
+
+                return;
+            }
+
+            document.getElementById("welcome").style.display = "none";
+
+            document.getElementById("gift").style.display = "block";
+
+            document.getElementById("greeting").textContent =
+                "Hello, " + name + "! ✨";
+
+        }
+
+
+        // Open Surprise
+
+        function openMessage() {
+
+            document.getElementById("message").style.display = "block";
+
+        }
+
+
+        // Different Shayaris
+
+        const shayaris = [
+
+            `कुछ लोग कहानी नहीं,<br>
+            एक खूबसूरत एहसास होते हैं।<br>
+            जिनकी मौजूदगी ही चेहरे पर मुस्कान ले आती है। ✨`,
+
+            `हर मुलाकात खास नहीं होती,<br>
+            हर बात यादगार नहीं होती।<br>
+            लेकिन कुछ लोग हमेशा याद रहते हैं। 🌙`,
+
+            `छोटी-छोटी खुशियां मिलती रहें,<br>
+            चेहरे पर हमेशा मुस्कान खिलती रहे।<br>
+            बस जिंदगी यूं ही खूबसूरत बनती रहे। 💜`,
+
+            `कुछ रिश्ते बिना किसी वजह के खास होते हैं,<br>
+            दूर होकर भी हमेशा पास होते हैं। 🪐`,
+
+            `जिंदगी में खुशियां हजार मिलें,<br>
+            हर दिन नए खूबसूरत एहसास मिलें।<br>
+            मुस्कुराते रहो हमेशा,<br>
+            बस यही छोटी सी आस रहे। ✨`
+
+        ];
+
+
+        function newShayari() {
+
+            const random = Math.floor(
+                Math.random() * shayaris.length
+            );
+
+            document.getElementById("shayari").innerHTML =
+                shayaris[random];
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
